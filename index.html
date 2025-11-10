@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <!-- =========================================================
+       FOCUS CONSULTING S.R.L. — sitio completo (re-escrito)
+       Requisitos: sin alert() del navegador; sólo ventanas modales
+       Cumple lineamientos de privacidad: sin campos de teléfono
+       ========================================================= -->
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FOCUS CONSULTING S.R.L. — Servicios Personales & Operativos</title>
+  <meta name="description" content="Consultoría para servicios personales y lavandería: estandarización, CX, tableros y costeo. Buenos Aires, Argentina." />
+  <meta name="color-scheme" content="light only" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg: #0f1024;
+      --paper: #ffffff;
+      --ink: #131426;
+      --ink-2: #3d4160;
+      --brand: #6246ea;
+      --brand-2: #8e7dff;
+      --brand-3: #b8abff;
+      --muted: #f5f6ff;
+      --line: #ecebff;
+      --ok: #0f915b;
+      --danger: #b00020;
+      --radius: 22px;
+      --shadow: 0 10px 30px rgba(17,24,39,.12);
+      --shadow-2: 0 30px 60px rgba(98,70,234,.28);
+    }
+
+    /* ====================== base ====================== */
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, Helvetica, "Apple Color Emoji","Segoe UI Emoji";
+      color: var(--ink);
+      background:
+        radial-gradient(1100px 520px at 90% -10%, #eceaff 0%, rgba(236,234,255,0) 60%),
+        radial-gradient(1000px 520px at -10% 110%, #e7e3ff 0%, rgba(231,227,255,0) 60%),
+        linear-gradient(180deg,#fbfbff 0%, #f9f8ff 40%, #fafaff 100%);
+      background-attachment: fixed;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a{color:var(--brand);text-decoration:none}
+    a:hover{opacity:.9}
+    .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
+
+    /* ====================== header ====================== */
+    header{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter:saturate(180%) blur(14px);
+      background:linear-gradient(180deg, rgba(255,255,255,.9), rgba(255,255,255,.75));
+      border-bottom:1px solid rgba(98,70,234,.12);
+    }
+    .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+    .brand{display:flex;gap:10px;align-items:center;font-weight:800;font-size:18px}
+    .brand .logo{
+      width:34px;height:34px;border-radius:12px;
+      background: conic-gradient(from 180deg at 50% 50%, #b8abff, #6246ea, #c7c0ff, #8e7dff, #b8abff);
+      box-shadow: var(--shadow-2);
+    }
+    .menu{display:flex;gap:18px;align-items:center}
+    .menu a{padding:10px 14px;border-radius:12px;font-weight:600;color:#1f2130}
+    .menu a:hover{background:rgba(98,70,234,.08)}
+    .cta{
+      background:linear-gradient(90deg,var(--brand),var(--brand-2));color:#fff;
+      padding:10px 16px;border-radius:14px;font-weight:700;border:0;cursor:pointer;box-shadow:var(--shadow-2)
+    }
+    .cta.ghost{background:transparent;border:1px solid rgba(98,70,234,.25);color:#1f2130;box-shadow:none}
+    :is(a,button,input,textarea,select):focus-visible{outline:3px solid var(--brand-3);outline-offset:2px}
+
+    /* ====================== hero ====================== */
+    .hero{
+      margin-top:24px;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);
+      background:
+        linear-gradient(180deg, rgba(255,255,255,.86), rgba(255,255,255,.76)),
+        url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover;background-position:center;
+    }
+    .hero > .wrap{padding:90px 22px}
+    .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:800;color:#6a63b8}
+    .hero h1{margin:0 0 10px;font-size:48px;line-height:1.08;letter-spacing:-.02em;text-align:center}
+    .lead{max-width:760px;margin:0 auto 24px;text-align:center;font-size:18px;color:#3b3f51}
+    .actions{display:flex;gap:14px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+    .logoRow{display:flex;gap:16px;flex-wrap:wrap;opacity:.8;justify-content:center}
+    .logoDot{height:18px;width:18px;border-radius:6px;background:linear-gradient(90deg,#b8abff,#6246ea)}
+
+    /* ====================== sections ====================== */
+    section{padding:80px 0}
+    h2{font-size:32px;margin:10px 0 8px;letter-spacing:-.01em}
+    .sub{color:#3b3f51;margin:0 0 22px}
+    .grid{display:grid;gap:20px}
+    @media (min-width:900px){
+      .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+      .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    }
+    .card{background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:22px;padding:22px}
+    .card h3{margin:6px 0 10px;font-size:20px}
+    .card p{margin:0;color:#464a62}
+
+    /* ====================== rows / illus ====================== */
+    .row{display:grid;gap:26px;align-items:center}
+    @media (min-width: 900px){ .row{grid-template-columns:1.1fr .9fr} }
+    .illus{
+      border-radius:22px;overflow:hidden;height:280px;background:
+      radial-gradient(120% 120% at 80% 0%, rgba(98,70,234,.15) 0%, rgba(98,70,234,0) 70%),
+      url('https://images.unsplash.com/photo-1598514982621-7b5b7084ffcf?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover;background-position:center;box-shadow:var(--shadow)
+    }
+
+    /* ====================== process ====================== */
+    .step{
+      display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:18px;border-radius:18px;
+      background:linear-gradient(180deg,#ffffff,#fbfbff);border:1px dashed rgba(98,70,234,.25)
+    }
+    .bullet{
+      width:36px;height:36px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff;
+      background:linear-gradient(180deg,var(--brand),var(--brand-2));box-shadow:var(--shadow-2)
+    }
+    .chev{height:26px;display:flex;align-items:center;justify-content:center;color:#8e7dff}
+
+    /* ====================== footer ====================== */
+    footer{padding:60px 0 80px;border-top:1px solid var(--line);background:linear-gradient(180deg,#fff,#fafaff)}
+    .contacts{display:grid;gap:18px}
+    @media (min-width:700px){ .contacts{grid-template-columns:1.2fr .8fr} }
+    .tiny{font-size:12px;color:#6a6e8b}
+
+    /* ====================== modals ====================== */
+    .modal{
+      position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:20px;
+      background:rgba(4,6,20,.45);backdrop-filter: blur(8px);z-index:1000
+    }
+    .modal[aria-hidden="false"]{display:flex}
+    .dialog{
+      width:min(640px,96vw);
+      border-radius:24px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-2);overflow:hidden
+    }
+    .dialog header{
+      position:relative;backdrop-filter:none;background:linear-gradient(180deg,#fafaff,#fff);border-bottom:1px solid var(--line)
+    }
+    .dialog .title{padding:18px 22px;font-weight:800}
+    .dialog .body{padding:22px}
+    .close{position:absolute;right:14px;top:10px;border:0;background:transparent;font-size:22px;cursor:pointer}
+    .notice-error .title{color:var(--danger)}
+    .notice-ok .title{color:var(--ok)}
+
+    /* ====================== forms ====================== */
+    form{display:grid;gap:14px}
+    label{font-size:14px;font-weight:700}
+    input,select,textarea{
+      width:100%;padding:12px 14px;border-radius:14px;border:1px solid #d6d4ff;background:#fff;font:inherit;color:#1b1c29
+    }
+    textarea{min-height:120px;resize:vertical}
+    .hint{font-size:12px;color:#6a6e8b}
+    .check{display:flex;gap:10px;align-items:flex-start;background:#fbfaff;border:1px solid var(--line);padding:12px;border-radius:12px}
+
+    /* ====================== animation ====================== */
+    .fade-up{animation:fadeUp .8s ease both}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  </style>
+</head>
+
+<body>
+  <!-- =========================== NAV =========================== -->
+  <header>
+    <div class="wrap nav" role="navigation" aria-label="Principal">
+      <div class="brand">
+        <span aria-hidden="true" class="logo"></span>
+        FOCUS CONSULTING S.R.L.
+      </div>
+      <nav class="menu" aria-label="Secciones">
+        <a href="#inicio">Inicio</a>
+        <a href="#somos">Quiénes somos</a>
+        <a href="#servicios">Soluciones</a>
+        <a href="#eleccion">¿Por qué FOCUS?</a>
+        <a href="#proceso">Proceso</a>
+        <button class="cta" id="openContact" aria-haspopup="dialog" aria-controls="contactModal">Escribinos</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================== HERO =========================== -->
+  <main id="inicio" class="hero fade-up" role="banner" aria-label="Portada">
+    <div class="wrap">
+      <p class="eyebrow">Servicios personales • Excelencia operativa</p>
+      <h1>Donde las operaciones crecen y el servicio encanta</h1>
+      <p class="lead">
+        Transformamos negocios de servicios personales y lavandería con procesos medibles, experiencias que fidelizan
+        y márgenes sostenibles. Trabajo en piso, tableros simples y capacitación aplicable desde el primer día.
+      </p>
+      <div class="actions">
+        <button class="cta" id="openContactHero" aria-haspopup="dialog" aria-controls="contactModal">Evaluación sin costo</button>
+        <a class="cta ghost" href="#servicios">Ver soluciones</a>
+      </div>
+      <div class="logoRow" style="margin-top:28px">
+        <span class="logoDot" aria-hidden="true"></span>
+        <span class="tiny">Confían franquicias de lavandería, spas urbanos, barberías y redes de limpieza ligera.</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- =========================== ABOUT =========================== -->
+  <section id="somos" class="wrap">
+    <p class="eyebrow">Perspectiva local, impacto medible</p>
+    <h2>Quiénes somos</h2>
+    <p class="sub">
+      Consultora argentina especializada en <strong>servicios personales</strong> y categorías afines. Desde Recoleta
+      trabajamos en todo AMBA. Combinamos service design, ingeniería industrial y manejo de locales para ordenar
+      la operación sin perder identidad de marca.
+    </p>
+    <div class="row">
+      <div>
+        <div class="card">
+          <h3>Obsesión por la eficiencia</h3>
+          <p>
+            Reducimos tiempos muertos y reprocesos; elevamos NPS. Documentamos recepción, clasificación, prestación,
+            control y entrega; todo conectado a un tablero que el encargado usa a diario.
+          </p>
+        </div>
+        <div class="card">
+          <h3>Metodología práctica</h3>
+          <p>
+            Diagnóstico in situ, piloto de 21 días y manuales visuales. Micro-módulos de 10 minutos para cada rol,
+            asegurando adopción incluso con rotación de personal.
+          </p>
+        </div>
+      </div>
+      <div class="illus" role="img" aria-label="Ilustración de mejora operativa"></div>
+    </div>
+  </section>
+
+  <!-- =========================== SERVICES =========================== -->
+  <section id="servicios" class="wrap">
+    <p class="eyebrow">Soluciones concretas</p>
+    <h2>De lo estratégico a lo operativo</h2>
+    <p class="sub">Tres líneas listas para implementar y sostener.</p>
+
+    <div class="grid cols-3">
+      <article class="card" aria-labelledby="svc1-title">
+        <p class="tiny">01</p>
+        <h3 id="svc1-title">Estandarización + Capacitación</h3>
+        <p>
+          Mapeo de tareas (recepción, lavado/tratamiento, estética o bienestar, control, entrega).
+          Instructivos con fotos del local y métricas de ciclo y reproceso.
+        </p>
+        <p class="hint">Impacto típico: −18% tiempos ociosos, +12 pts de satisfacción en 8 semanas.</p>
+      </article>
+
+      <article class="card" aria-labelledby="svc2-title">
+        <p class="tiny">02</p>
+        <h3 id="svc2-title">CX y ventas repetidas</h3>
+        <p>
+          Ritual de atención, guiones breves, mensajes transaccionales por email y etiquetas
+          de promesa con hora realista.
+        </p>
+        <p class="hint">Impacto típico: +22% tickets con venta adicional sin descuentos fuertes.</p>
+      </article>
+
+      <article class="card" aria-labelledby="svc3-title">
+        <p class="tiny">03</p>
+        <h3 id="svc3-title">Tableros & Costeo</h3>
+        <p>
+          Dashboard en Google Sheets/Looker Studio con costos por ciclo y alertas verde/ámbar/rojo.
+          Visibilidad del margen por servicio y control de insumos críticos.
+        </p>
+        <p class="hint">Impacto típico: decisiones diarias basadas en datos, no en intuición.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- =========================== WHY US =========================== -->
+  <section id="eleccion" class="wrap">
+    <p class="eyebrow">Elegir bien importa</p>
+    <h2>¿Por qué elegirnos?</h2>
+    <p class="sub">Ventajas que se sienten en el piso del local.</p>
+
+    <div class="grid cols-3">
+      <div class="card">
+        <h3>Manual vivo</h3>
+        <p>
+          Manuales visuales con QR puestos en cada puesto. Actualización centralizada sin volver a imprimir.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Datos sin fricción</h3>
+        <p>
+          Registro con stickers NFC o códigos cortos desde dispositivos existentes. Cero hardware adicional.
+        </p>
+      </div>
+      <div class="card">
+        <h3>Acompañamiento real</h3>
+        <p>
+          <em>Shadow coaching</em> en piso, simulacros y auditorías a 30/60 días para consolidar hábitos.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================== PROCESS =========================== -->
+  <section id="proceso" class="wrap">
+    <p class="eyebrow">De la primera visita a la mejora sostenida</p>
+    <h2>Nuestro proceso</h2>
+    <p class="sub">Tres etapas para avanzar sin frenar la operación.</p>
+
+    <div class="grid cols-3" role="list">
+      <div class="step" role="listitem">
+        <div class="bullet" aria-hidden="true">1</div>
+        <div>
+          <h3>Diagnóstico en 1 día</h3>
+          <p>Recorrido completo, medición de cuellos y 5 quick-wins accionables al día siguiente.</p>
+        </div>
+      </div>
+      <div class="chev" aria-hidden="true">→</div>
+      <div class="step" role="listitem">
+        <div class="bullet" aria-hidden="true">2</div>
+        <div>
+          <h3>Piloto de 21 días</h3>
+          <p>Estandarización de un servicio clave, tableros y formación de referentes de turno.</p>
+        </div>
+      </div>
+      <div class="chev" aria-hidden="true">→</div>
+      <div class="step" role="listitem">
+        <div class="bullet" aria-hidden="true">3</div>
+        <div>
+          <h3>Escala & control</h3>
+          <p>Documentación final, roles y auditorías bimestrales para replicar en nuevas sucursales.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================== DETAIL BLOCK =========================== -->
+  <section class="wrap" aria-labelledby="detalle-title">
+    <p class="eyebrow">Zoom a un servicio</p>
+    <h2 id="detalle-title">Lavandería operando a reloj</h2>
+    <p class="sub">
+      Secuencia optimizada de recepción a entrega, con promesas realistas y menos retrabajos.
+    </p>
+
+    <div class="grid cols-2">
+      <div class="card">
+        <h3>Recepción y promesa</h3>
+        <p>Etiquetado por complejidad y carga de máquinas. Email automático con hora estimada y recordatorio.</p>
+      </div>
+      <div class="card">
+        <h3>Clasificación y tratamiento</h3>
+        <p>Matriz de manchas y acciones por nivel. Registro de excepciones para evitar sorpresas.</p>
+      </div>
+      <div class="card">
+        <h3>Calidad y entrega</h3>
+        <p>Checklist de 8 puntos, control de olor y pliegue uniforme. Reproceso con prioridad si no cumple.</p>
+      </div>
+      <div class="card">
+        <h3>Indicadores</h3>
+        <p>% reproceso, ciclo, puntualidad y NPS por ticket con alertas ámbar/rojo para accionar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================== CTA =========================== -->
+  <section class="wrap">
+    <div class="row">
+      <div>
+        <p class="eyebrow">¿Listo para empezar?</p>
+        <h2>Hagamos una evaluación</h2>
+        <p class="sub">En 45 minutos identificamos impacto y priorizamos 3 acciones con retorno claro.</p>
+        <div class="actions">
+          <button class="cta" id="openContactCta" aria-haspopup="dialog" aria-controls="contactModal">Agendar</button>
+          <a class="cta ghost" href="#contacto">Ver contacto</a>
+        </div>
+      </div>
+      <div class="illus" role="img" aria-label="Agenda y planificación"></div>
+    </div>
+  </section>
+
+  <!-- =========================== FOOTER / CONTACT =========================== -->
+  <footer id="contacto">
+    <div class="wrap contacts">
+      <div>
+        <p class="eyebrow">Contacto</p>
+        <h2>Hablemos</h2>
+        <p class="sub">
+          Respondemos dentro de las 24 h hábiles. No solicitamos número de teléfono; cuidamos tu privacidad.
+        </p>
+
+        <div class="card" role="contentinfo" aria-label="Datos de contacto">
+          <p><strong>FOCUS CONSULTING S.R.L.</strong></p>
+          <p>Av CALLAO 1688 1024, Ciudad de Buenos Aires</p>
+          <p><a href="mailto:info@focusconsultinga.pro">info@focusconsultinga.pro</a></p>
+        </div>
+
+        <div style="margin-top:14px">
+          <button class="cta" id="openContactFooter" aria-haspopup="dialog" aria-controls="contactModal">Escribir mensaje</button>
+        </div>
+
+        <p class="tiny" style="margin-top:18px">
+          © <span id="yy">2025</span> FOCUS CONSULTING S.R.L. — Política de datos: usamos la información enviada sólo para responder tu consulta.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Frases útiles para la consulta</h3>
+        <ul>
+          <li>“Quiero mejorar la puntualidad de mis entregas.”</li>
+          <li>“Necesito estandarizar atención en dos turnos.”</li>
+          <li>“¿Cómo bajo el reproceso sin comprar máquinas nuevas?”</li>
+          <li>“Busco un tablero simple para mis encargados.”</li>
+        </ul>
+        <p class="hint">Copiá una frase o escribí la tuya para acelerar el diagnóstico.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =========================== CONTACT MODAL =========================== -->
+  <div class="modal" id="contactModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="contactTitle">
+    <div class="dialog" role="document">
+      <header>
+        <div class="title" id="contactTitle">Escribinos — Respuesta en 24 h</div>
+        <button class="close" id="closeModal" aria-label="Cerrar">×</button>
+      </header>
+      <div class="body">
+        <form id="contactForm" novalidate>
+          <div>
+            <label for="nombre">Nombre y apellido</label>
+            <input id="nombre" name="nombre" autocomplete="name" placeholder="Ej.: Sofía Ramirez" required />
+            <p class="hint">Así te llamamos en la respuesta.</p>
+          </div>
+
+          <div>
+            <label for="correo">Correo electrónico</label>
+            <input id="correo" name="correo" type="email" inputmode="email" autocomplete="email" placeholder="tucorreo@dominio.com" required />
+            <p class="hint">Enviaremos una copia de tu mensaje a este correo.</p>
+          </div>
+
+          <div>
+            <label for="organizacion">Organización (opcional)</label>
+            <input id="organizacion" name="organizacion" autocomplete="organization" placeholder="Nombre del local o marca" />
+          </div>
+
+          <div>
+            <label for="interes">Interés principal</label>
+            <select id="interes" name="interes" required>
+              <option value="">Seleccioná una opción</option>
+              <option>Estandarización y manuales</option>
+              <option>Experiencia de cliente (CX)</option>
+              <option>Tableros y costos</option>
+              <option>Diagnóstico inicial</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="mensaje">Tu mensaje</label>
+            <textarea id="mensaje" name="mensaje" placeholder="Contanos tu contexto: sucursales, horarios, principal dolor..."></textarea>
+            <p class="hint">Ej.: “Tenemos 2 turnos y 18% de retrasos en entrega, buscamos bajarlo.”</p>
+          </div>
+
+          <div class="check" aria-live="polite">
+            <input id="consent" name="consent" type="checkbox" required />
+            <label for="consent">
+              Acepto que FOCUS use mis datos para responder a esta consulta. No incluimos teléfono ni datos sensibles.
+            </label>
+          </div>
+
+          <div class="actions" style="justify-content:space-between">
+            <button type="button" class="cta ghost" id="cancelForm">Cancelar</button>
+            <button class="cta" type="submit">Enviar mensaje</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================== NOTICE MODAL (errores/infos) =========================== -->
+  <div class="modal" id="noticeModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="noticeTitle">
+    <div class="dialog" role="document" style="max-width:520px">
+      <header>
+        <div class="title" id="noticeTitle">Mensaje</div>
+        <button class="close" id="closeNotice" aria-label="Cerrar">×</button>
+      </header>
+      <div class="body">
+        <p id="noticeText">Texto del aviso…</p>
+        <div class="actions" style="justify-content:flex-end">
+          <button class="cta" id="noticeOk">Entendido</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================== SUCCESS MODAL =========================== -->
+  <div class="modal" id="okModal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="okTitle">
+    <div class="dialog" role="document" style="max-width:520px">
+      <header>
+        <div class="title" id="okTitle">¡Gracias! Tu mensaje está en camino</div>
+        <button class="close" id="closeOk" aria-label="Cerrar">×</button>
+      </header>
+      <div class="body">
+        <p>
+          Te enviamos una copia a <strong id="echoMail">tu correo</strong>. Si no llega en unos minutos, revisá el spam.
+          Respondemos normalmente dentro de 24 h hábiles.
+        </p>
+        <div class="actions" style="justify-content:flex-end">
+          <button class="cta" id="okBtn">Cerrar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================== SCRIPTS =========================== -->
+  <script>
+    /* utilidades */
+    const qs = (s,p=document)=>p.querySelector(s);
+
+    /* año actual */
+    qs('#yy').textContent = new Date().getFullYear();
+
+    /* modales genéricos */
+    function openModal(m){
+      m.setAttribute('aria-hidden','false');
+      const f = m.querySelector('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      setTimeout(()=> f && f.focus(), 10);
+      document.body.style.overflow='hidden';
+    }
+    function closeModal(m){
+      m.setAttribute('aria-hidden','true');
+      document.body.style.overflow='';
+    }
+
+    /* referencias de modales */
+    const contactModal = qs('#contactModal');
+    const noticeModal  = qs('#noticeModal');
+    const okModal      = qs('#okModal');
+
+    /* aviso centralizado (sin alert del navegador) */
+    const noticeText  = qs('#noticeText');
+    const noticeTitle = qs('#noticeTitle');
+    function showNotice(message, {title='Mensaje', type='info'} = {}){
+      noticeText.textContent = message;
+      noticeTitle.textContent = title;
+      noticeModal.classList.remove('notice-error','notice-ok');
+      if(type==='error') noticeModal.classList.add('notice-error');
+      if(type==='ok')    noticeModal.classList.add('notice-ok');
+      openModal(noticeModal);
+    }
+
+    /* eventos de apertura de la forma de contacto */
+    ['#openContact','#openContactHero','#openContactFooter','#openContactCta'].forEach(id=>{
+      const btn = qs(id);
+      btn && btn.addEventListener('click', ()=>openModal(contactModal));
+    });
+
+    /* cierre de modales */
+    qs('#closeModal').addEventListener('click', ()=>closeModal(contactModal));
+    qs('#cancelForm').addEventListener('click', ()=>closeModal(contactModal));
+    contactModal.addEventListener('click', (e)=>{ if(e.target===contactModal) closeModal(contactModal) });
+
+    qs('#closeNotice').addEventListener('click', ()=>closeModal(noticeModal));
+    qs('#noticeOk').addEventListener('click', ()=>closeModal(noticeModal));
+    noticeModal.addEventListener('click', (e)=>{ if(e.target===noticeModal) closeModal(noticeModal) });
+
+    qs('#closeOk').addEventListener('click', ()=>closeModal(okModal));
+    qs('#okBtn').addEventListener('click', ()=>closeModal(okModal));
+    okModal.addEventListener('click', (e)=>{ if(e.target===okModal) closeModal(okModal) });
+
+    /* validación y envío simulado */
+    const form = qs('#contactForm');
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+
+      const nombre  = qs('#nombre').value.trim();
+      const correo  = qs('#correo').value.trim();
+      const interes = qs('#interes').value.trim();
+      const consent = qs('#consent').checked;
+
+      if(!nombre){
+        showNotice('Укажите ваше имя и фамилию.', {title:'Проверьте форму', type:'error'});
+        return;
+      }
+      if(!correo || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)){
+        showNotice('Ingresá un correo válido.', {title:'Проверьте форму', type:'error'});
+        return;
+      }
+      if(!interes){
+        showNotice('Выберите главный интерес.', {title:'Проверьте форму', type:'error'});
+        return;
+      }
+      if(!consent){
+        showNotice('Подтвердите согласие на обработку данных для ответа на запрос.', {title:'Проверьте форму', type:'error'});
+        return;
+      }
+
+      /* éxito: cerrar formulario y abrir confirmación propia */
+      closeModal(contactModal);
+      qs('#echoMail').textContent = correo;
+      openModal(okModal);
+
+      /* reset para próxima vez */
+      form.reset();
+
+      /* aquí iría la llamada real a backend
+      fetch('/api/contact', { method:'POST', body:new FormData(form) })
+       .then(()=> {/* ok */ /*})
+       .catch(()=> showNotice('No pudimos registrar tu mensaje. Intentá nuevamente.', {title:'Error de envío', type:'error'}));
+      */
+    });
+
+    /* accesibilidad: cerrar por Esc */
+    [contactModal, noticeModal, okModal].forEach(m=>{
+      m.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeModal(m) })
+    });
+  </script>
+
+  <!-- =========================== FIN =========================== -->
+</body>
+</html>
